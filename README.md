@@ -36,6 +36,25 @@ python3.12 -m venv "$work/venv"
 
 The first experiment recomputes the endpoint tables, split witnesses, rational feasibility checks and 184 EU Air row bounds. The supplementary command verifies the global Bellman lower bounds, the layer-activity analysis and the certified intervals of tolerances. See the [experiment guide](artifact/README.md), [supplementary methods](supplement/README.md) and [verification record](supplement/verification.json).
 
+## Rebuild the figures
+
+The three scripts read the archived JSON records and write four single-page vector PDFs to `figures/`. The plots were generated with Python 3.11, Matplotlib 3.10.9, NumPy 2.4.0 and Matplotlib's DejaVu Sans font. From the repository root on Linux, create a separate plotting environment and run
+
+```sh
+python3.11 -m venv .venv
+.venv/bin/python -m pip install matplotlib==3.10.9 numpy==2.4.0
+.venv/bin/python -B figures/make_figures.py
+.venv/bin/python -B figures/plot_baseline_errors.py
+.venv/bin/python -B figures/plot_tolerance_states.py
+```
+
+| Figure | Source data |
+|---|---|
+| [Fraction of vertices certified to require a split](figures/pivots_by_scope.pdf) | [Integer threshold counts on the full and restricted graphs](artifact/endpoint/zero_gates.json) |
+| [Worst-source errors of the four visible-state baselines](figures/baseline_errors.pdf) | [Full-network baseline fits at continuation probability 0.85](artifact/endpoint/results_extended.json) |
+| [Error upper bounds for all 184 EU Air sources](figures/air_row_bounds.pdf) | [Integer certificate for the 226-state chain](artifact/endpoint/air226/certificate.json) |
+| [Certified EU Air state counts over tolerance](figures/tolerance_states.pdf) | [Rational pivot bounds and chain upper bound](supplement/results.json) |
+
 ## Data and attribution
 
 The four source archives retain the original network data, author attributions and license notices. CS-Aarhus, Lazega and Vickers–Chan carry the supplied Open Database License and Database Contents License. The EU Air archive supplies the GNU Free Documentation License for its document and separate conditions governing use of the data. Consult each original notice when reusing the inputs. [Data sources, upstream repositories and licenses](artifact/data/NOTICE.md)
