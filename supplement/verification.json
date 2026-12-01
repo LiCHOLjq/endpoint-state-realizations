@@ -1,0 +1,21 @@
+{
+  "verified_utc": "2026-12-01T09:59:30+00:00",
+  "platform": "Linux x86_64",
+  "dependencies": "PyPI wheel files verified against the pinned requirements",
+  "python": "3.12.3",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "python_flint": "0.9.0",
+  "artifact_manifest_file_count": 47,
+  "fresh_six_stage_replay_checked": true,
+  "per_source_eu_air_upper_bounds_equal": 184,
+  "supplement_check": "Recomputed all supplementary certificates and matched the saved JSON.",
+  "sha256": {
+    "artifact/SHA256SUMS": "20e6f8e30aa543355126b5a01ffe06af0ad0e82d0122ac54417340ee5fdfbb59",
+    "artifact/reproduce.py": "786886958e726a034c54fa4e05cf6136bc3c0483f8eeb0c1fce49f2faba7bd8f",
+    "artifact/dependencies/requirements.txt": "ab0048dd05f7c4118cf225d17850b72dfbba273c2e4c01bfea0541420e7ae71a",
+    "supplement/reproduce.py": "cbabed91d34b57aa4ab85a17444630e3c803541ce291b5e61c0efb338d786165",
+    "supplement/payoffs.json": "7f59ec47046474fb35a45f6962562ab84e818d8ba1c00fc4d074f24baa19f76b",
+    "supplement/results.json": "d3517c87472b2a255955abbd8ab0ef150953caef19b9ffad1045314804c207c6"
+  }
+}

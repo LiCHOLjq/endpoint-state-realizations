@@ -1,0 +1,54 @@
+{
+  "start_utc": "2026-11-26T16:19:30.660527+00:00",
+  "finish_utc": "2026-11-26T16:20:30.254203+00:00",
+  "platform": "Linux-6.17.0-1033-oem-x86_64-with-glibc2.39",
+  "architecture": "x86_64",
+  "network_interfaces": [
+    "lo"
+  ],
+  "affinity": [
+    8
+  ],
+  "venv_include_system_site_packages": false,
+  "packages": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "python_flint": "0.9.0"
+  },
+  "fresh_output_directory": true,
+  "pip_no_index": true,
+  "seconds_per_command": {
+    "new_venv": 1.7,
+    "install_offline": 4.015,
+    "environment": 0.076,
+    "check_frozen": 0.093,
+    "six_stage_replay": 46.024,
+    "check_replay": 0.097,
+    "optional_candidate_search": 6.879,
+    "optional_quantization": 0.155,
+    "optional_candidate_verification": 0.554
+  },
+  "generated_hashes": {
+    "air226/candidate.npz": "93b8a1b66c5d46fd7a5a22b00feacfddb89f434b7ea9eb9571259ccee19b510a",
+    "air226/certificate.json": "a6923c291cd1fbe9f52d4efe8233427ac8fb04bbf84d98c02932a1d647eb3cb6",
+    "inputs.json": "87bc69a6f48b9fa6372b65911bb81726d158523317bf08300a792104bafe1511",
+    "instances.jsonl": "605c668416eed118a1473badc98400ed10eae8442775ab1988ae95ab1263140c",
+    "joint.json": "ef8f2b011debeb1b398d136bd2968685d82d5f59c2c5e9e606218f102846dcb8",
+    "local.json": "c0868bcbd399200bb16d6b1bb7e87b71ac6a5fb035a6f5de14cba4d52f2c3ba6",
+    "rational.json": "8f622beb6a33444662bbc5421fa21be4b8e7fb1482ec3f7e6071873faa8d12fb",
+    "results_extended.json": "5b5c5b274df0ad67a25494531d5d4c3a8a551d2fa05d9cdf7efa189e3edacfdd",
+    "zero_gates.json": "bbf0a63a481f4b077c8878b7626c3d150135b94d94b0f9875d71ccf05eb8711b"
+  },
+  "all_184_source_bounds_match_frozen": true,
+  "eps_001_minimum": 226,
+  "upper_bound_numerator": 16654304234,
+  "upper_bound_denominator": 20000000000000,
+  "optional_search": {
+    "model_sha256": "93b8a1b66c5d46fd7a5a22b00feacfddb89f434b7ea9eb9571259ccee19b510a",
+    "integer_weights_file_matches_frozen": true,
+    "all_integer_row_bounds_match_frozen": true,
+    "upper_bound_numerator": 16654304234,
+    "upper_bound_denominator": 20000000000000
+  }
+}
