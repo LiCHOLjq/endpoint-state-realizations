@@ -6,17 +6,18 @@ This repository contains the network inputs, numerical experiments and certifica
 |---|---:|---:|---:|
 | CS-Aarhus | 61 | 120 | 77–120 |
 | EU Air Transportation | 184 | 227 | 226 |
-| Lazega Law Firm | 71 | 74–95 | 72–95 |
-| Vickers–Chan | 29 | 32–38 | 30–38 |
+| Lazega Law Firm | 71 | 75–95 | 75–95 |
+| Vickers–Chan | 29 | 32–38 | 31–38 |
 
-All entries use continuation probability 0.85 and maximum per-source total variation. Ranges give certified lower and upper bounds on the minimum. For EU Air the explicit 226-state chain has certified error at most 0.0008327152117.
+All entries use continuation probability 0.85 and maximum per-source total variation. Ranges give certified lower and upper bounds on the minimum. Two EU Air chains with 226 states have certified errors at most 0.0008327152117 and 0.0008294612. The first supplies the per-source plot. The second tightens the tolerance interval. The [split-set witnesses](supplement/splits/witnesses.json) strengthen the Lazega and Vickers–Chan lower bounds.
 
 ## Check the stored results
 
-Run this command from the repository root with Python 3.10 or later. It uses the standard library.
+Run these commands from the repository root with Python 3.10 or later. Both use the standard library. The first checks the original component results. The second combines the exact feasibility checks with constraints on where labels must split, giving the tighter intervals in the table.
 
 ```sh
 python -B artifact/reproduce.py --check
+python -B supplement/splits/verify.py
 ```
 
 On Linux, `sha256sum --check SHA256SUMS` from the repository root also compares the public package files, including the supplementary certificates and verification record, with the release manifest.
@@ -32,13 +33,19 @@ python3.12 -m venv "$work/venv"
 "$work/venv/bin/python" -B artifact/reproduce.py --output "$work/results"
 "$work/venv/bin/python" -B artifact/reproduce.py --check --output "$work/results"
 "$work/venv/bin/python" -B supplement/reproduce.py
+"$work/venv/bin/python" -B supplement/splits/verify.py
+"$work/venv/bin/python" -B supplement/air/verify.py
+"$work/venv/bin/python" -B supplement/count_transitions.py
+"$work/venv/bin/python" -B supplement/compare_fit.py
 ```
 
 The first experiment recomputes the endpoint tables, split witnesses, rational feasibility checks and 184 EU Air row bounds. The supplementary command verifies the global Bellman lower bounds, the layer-activity analysis and the certified intervals of tolerances. See the [experiment guide](artifact/README.md), [supplementary methods](supplement/README.md) and [verification record](supplement/verification.json).
 
+The [fine-grid verifier](supplement/air/README.md) checks the second integer model and its 184 row bounds. The transition counter checks the one-step label distributions and reports the number of positive entries. The last command performs an optional fresh fit, quantization and verification. Replaying a stored chain should reproduce each numerator. A fresh fit may have different integer weights and must pass the error criterion for every source. See the [refit comparison](supplement/refit_check.json).
+
 ## Rebuild the figures
 
-The three scripts read the archived JSON records and write four single-page vector PDFs to `figures/`. The plots were generated with Python 3.11, Matplotlib 3.10.9, NumPy 2.4.0 and Matplotlib's DejaVu Sans font. From the repository root on Linux, create a separate plotting environment and run
+These scripts read the archived JSON records and write the four experimental plots and an additional coarse-grid comparison to `figures/`. The plots were generated with Python 3.11, Matplotlib 3.10.9, NumPy 2.4.0 and Matplotlib's DejaVu Sans font. From the repository root on Linux, create a separate plotting environment and run
 
 ```sh
 python3.11 -m venv .venv
@@ -53,7 +60,8 @@ python3.11 -m venv .venv
 | [Fraction of vertices certified to require a split](figures/pivots_by_scope.pdf) | [Integer threshold counts on the full and restricted graphs](artifact/endpoint/zero_gates.json) |
 | [Worst-source errors of the four visible-state baselines](figures/baseline_errors.pdf) | [Full-network baseline fits at continuation probability 0.85](artifact/endpoint/results_extended.json) |
 | [Error upper bounds for all 184 EU Air sources](figures/air_row_bounds.pdf) | [Integer certificate for the 226-state chain](artifact/endpoint/air226/certificate.json) |
-| [Certified EU Air state counts over tolerance](figures/tolerance_states.pdf) | [Rational pivot bounds and chain upper bound](supplement/results.json) |
+| [EU Air state counts from the coarse grid](figures/tolerance_states.pdf) | [Rational pivot bounds and chain upper bound](supplement/results.json) |
+| [Certified EU Air state counts over tolerance](figures/tolerance_states_refined.pdf) | [First-hit bounds](supplement/results.json) and [fine-grid chain](supplement/air/certificate.json) |
 
 ## Data and attribution
 

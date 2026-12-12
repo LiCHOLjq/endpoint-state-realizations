@@ -9,6 +9,10 @@ Use the Python environment described in the [artifact guide](../artifact/README.
 ```sh
 python -B ../artifact/reproduce.py --check
 python -B reproduce.py
+python -B splits/verify.py
+python -B air/verify.py
+python -B count_transitions.py
+python -B compare_fit.py
 ```
 
 The second command rebuilds the endpoint tables, rechecks the saved witnesses and requires the result to match [results.json](results.json). If the artifact is elsewhere, pass `--artifact /path/to/artifact`. To repeat the reduced-graph witness search and save its certified results separately, run
@@ -36,9 +40,42 @@ Discovery uses 18 deterministic shuffled orders to seek large feasible sets and 
 (20 vᵢ − 3 D qᵢ − 17 maxⱼ(vⱼ + 1000sⱼ)) / (37 × 1000 × D).
 ```
 
-The computation uses Python integers after the archived integer walks. The resulting bounds exceed 0.00384253 at Lazega source 61 and 0.00349718 at Vickers–Chan source 25. Along with the archived constructive bounds, this gives [72,95] and [30,38] states at tolerance 0.001.
+The computation uses Python integers after the archived integer walks. The resulting bounds exceed 0.00384253 at Lazega source 61 and 0.00349718 at Vickers–Chan source 25. Taken individually these payoffs exclude a visible-state chain. The split-set analysis below gives the final intervals.
 
 **EU Air tolerance intervals.** The witness search in `endpoint/results_extended.json` supplies the full-graph source, pivot and destination IDs. The script independently recomputes the target on the integer grid and obtains a conservative rational lower bound for each positive witness. Numerator factors on the positive side use lower event masses. Negative-product factors use event upper bounds, and the denominator also uses upper bounds. The 43 scores in `tolerance_plateaux.ordered_witnesses` are sorted from largest to smallest, one for each distinct pivot in the saved records. Let d and b be the last and next-to-last verified lower bounds. The 226-state candidate's verified upper bound is u = 0.0008327152117. For 0 ≤ ε < d the optimal count is 227. For u ≤ ε < b it is 226. Both endpoints d and b arise from strict lower-bound comparisons, and the candidate upper bound u is inclusive. The interval d ≤ ε < u is unresolved by these certificates.
+
+## Split-set witnesses
+
+Write $C$ for the split labels, $G$ for a candidate endpoint table and $p=H_i f-(1-\alpha)f_i$ with $0\le f\le1$. After taking one step, paths either visit a singleton before or at stopping, or stop at a split label first. The continuation expectation is thus bounded by the larger of the largest singleton expectation and the largest split-label payoff. If the source-wise TV tolerance is $\varepsilon$, the test
+
+$$
+p-\alpha\max_j H_j f>(1+\alpha)\varepsilon
+$$
+
+implies that $C$ must meet the set of labels satisfying $\alpha f_c\ge p-\varepsilon$. To find a payoff missed by a trial split set, solve linear constraints with a positive common margin in this test and in $p-\varepsilon-\alpha f_c$ for each trial label. Quantization can change membership, so the saved vectors are checked independently after rounding.
+
+The [split-set file](splits/witnesses.json) stores integer payoffs at scale 10,000 in the order of the supplied original IDs. The [verifier](splits/verify.py) rebuilds the row bounds from the original edge archives with integer arithmetic. It uses a lower bound on $p$ for the set test and an upper bound on every comparison expectation. This gives conservative supersets of the required sets. Any split set must meet all of them.
+
+| Network | Payoffs | Excluded split choices | Smallest hitting set size | States at tolerance 0.001 | States at zero error |
+|---|---:|---:|---:|---:|---:|
+| Lazega | 30 | All 57,155 triples | 4 | 75–95 | 75–95 |
+| Vickers–Chan | 4 | All 29 single labels | 2 | 31–38 | 32–38 |
+
+Any smaller hitting set could be extended to the excluded size. A hitting set alone does not construct a realization. The zero-error lower bound takes the larger of the split-set bound and the one from disjoint forbidden sets. The verifier also checks the exact joint feasible sets and disjoint forbidden groups by integer elimination.
+
+## Refined EU Air transition interval
+
+The [second candidate](air/README.md) uses a transition denominator of $10^{10}$ and the same archived floating-point fit. Let $u'$ denote the exact rational maximum in its [certificate](air/certificate.json). With the same first-hit cutoff $d$, the unresolved interval becomes $[d,u')$, about 45.58% narrower than $[d,u)$. The exact threshold remains unknown. The state count is 226 from $u'$ through 0.0012 inclusive.
+
+## Screening and transition counts
+
+The [one-pass rule](../artifact/endpoint/phase_gate.txt) retains vertices active in both original layers. The [core rule](../artifact/endpoint/protocol.md) repeats removal and renormalization to a fixed point. The Aarhus and EU Air counts are respectively 12/59 and 26/43 after one pass, then 10/58 and 4/31 at the fixed point. Both restrictions clear the screen. The core protocol qualifies its request for eight witnesses by availability. There are 58 full-graph witnesses.
+
+The [counting code](count_transitions.py) finds 1,957 positive entries in the full 368-state lift and 24,378 in the coarse 226-state chain. Its separate count of 227 active layer equations omits 141 known isolated-copy equations. Query answers must add back their point masses. This shortcut is distinct from the exact 227-state realization. None of the four lifts has an identical pair of same-label one-step laws, a necessary condition for a label-preserving strongly lumpable merger.
+
+## Refit check
+
+The [optional fresh fit](compare_fit.py) performs candidate search, quantization on denominator $10^7$ and full certification in a temporary directory. In the [recorded run](refit_check.json) 22 weights changed by one unit, 137 source numerators matched, and the largest absolute change of the other 47 was 48,000 on denominator $2\times10^{13}$. The maximum remained 0.0008327152117. Refitting may give different results on another platform.
 
 ## Verification record
 
